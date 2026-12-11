@@ -42,8 +42,8 @@ export default function App() {
         <div className="price-cards">
           {prices ? (
             <>
-              <PriceCard label="eMAXIS Slim S&P500" value={prices.emaxis_sp500} unit="¥" />
-              <PriceCard label="eMAXIS Slim All Country" value={prices.emaxis_allcountry} unit="¥" />
+              <PriceCard label="MAXIS S&P500 ETF (2558)" value={prices.emaxis_sp500} unit="¥" />
+              <PriceCard label="MAXIS All Country ETF (2559)" value={prices.emaxis_allcountry} unit="¥" />
               <PriceCard label="USD / JPY" value={prices.usdjpy} unit="¥" decimals={2} />
             </>
           ) : (

@@ -44,7 +44,7 @@ export default function RiskCard({ positions }) {
         {risk.assets.map((asset, i) => (
           <div key={i} className="risk-asset-row">
             <span className="risk-asset-name">
-              {asset.fund === "emaxis_sp500" ? "eMAXIS Slim S&P500" : "eMAXIS Slim All Country"}
+              {asset.fund === "emaxis_sp500" ? "MAXIS S&P500 ETF (2558)" : "MAXIS All Country ETF (2559)"}
             </span>
             <div className="risk-asset-right">
               <span className="risk-asset-vol">{asset.volatility_pct}% vol</span>

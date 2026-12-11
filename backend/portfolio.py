@@ -2,8 +2,8 @@ from prices import get_current_price, TICKERS
 
 # NISA annual contribution limits (2024 rules)
 NISA_LIMITS = {
-    "tsumitate": 120_000,   # JPY per year, index funds only
-    "growth":  1_200_000,   # JPY per year, stocks, ETFs, active funds
+    "tsumitate": 1_200_000,  # JPY per year, index funds only
+    "growth":    2_400_000,  # JPY per year, stocks, ETFs, active funds
 }
 
 def calculate_position(fund_name: str, units: float, avg_price: float) -> dict:

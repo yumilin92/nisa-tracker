@@ -21,7 +21,7 @@ export default function PortfolioSummary({ portfolio, onRemove }) {
         <tbody>
           {positions.map((pos, i) => (
             <tr key={i}>
-              <td>{pos.fund === "emaxis_sp500" ? "eMAXIS Slim S&P500" : "eMAXIS Slim All Country"}</td>
+              <td>{pos.fund === "emaxis_sp500" ? "MAXIS S&P500 ETF (2558)" : "MAXIS All Country ETF (2559)"}</td>
               <td>{pos.units}</td>
               <td>¥{pos.avg_price.toLocaleString()}</td>
               <td>¥{pos.current_price.toLocaleString()}</td>
@@ -58,7 +58,7 @@ export default function PortfolioSummary({ portfolio, onRemove }) {
         <div className="progress-bar">
           <div
             className="progress-fill"
-            style={{ width: `${Math.min((nisa_used / 1_200_000) * 100, 100)}%` }}
+            style={{ width: `${Math.min((nisa_used / 2_400_000) * 100, 100)}%` }}
           />
         </div>
         <p>¥{nisa_used.toLocaleString()} used · ¥{nisa_remaining.toLocaleString()} remaining</p>

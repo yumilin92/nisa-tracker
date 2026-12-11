@@ -8,8 +8,8 @@ import {
 const API = "https://nisa-tracker.onrender.com"
 
 const FUNDS = [
-  { value: "emaxis_sp500",      label: "eMAXIS Slim S&P500" },
-  { value: "emaxis_allcountry", label: "eMAXIS Slim All Country" },
+  { value: "emaxis_sp500",      label: "MAXIS S&P500 ETF (2558)" },
+  { value: "emaxis_allcountry", label: "MAXIS All Country ETF (2559)" },
 ]
 
 const PERIODS = [
