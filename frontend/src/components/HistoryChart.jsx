@@ -20,7 +20,6 @@ const PERIODS = [
   { value: "2y",  label: "2Y" },
 ]
 
-// Format date string for display on X axis
 function formatDate(dateStr, period) {
   const date = new Date(dateStr)
   if (period === "1mo" || period === "3mo") {
@@ -29,7 +28,6 @@ function formatDate(dateStr, period) {
   return date.toLocaleDateString("en-GB", { month: "short", year: "2-digit" })
 }
 
-// Custom tooltip shown on hover
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null
   return (
@@ -50,7 +48,6 @@ export default function HistoryChart() {
     setLoading(true)
     axios.get(`${API}/history/${fund}?period=${period}`)
       .then(res => {
-        // Add formatted date label for X axis
         const formatted = res.data.map(d => ({
           ...d,
           label: formatDate(d.date, period),
@@ -60,7 +57,6 @@ export default function HistoryChart() {
       .finally(() => setLoading(false))
   }, [fund, period])
 
-  // Calculate price change over the selected period
   const change = data.length >= 2
     ? data[data.length - 1].price - data[0].price
     : 0
@@ -72,7 +68,6 @@ export default function HistoryChart() {
   return (
     <div className="history-chart">
 
-      {/* Controls */}
       <div className="chart-controls">
         <div className="chart-fund-tabs">
           {FUNDS.map(f => (
@@ -98,7 +93,6 @@ export default function HistoryChart() {
         </div>
       </div>
 
-      {/* Period return badge */}
       {data.length > 0 && (
         <div className="chart-meta">
           <span className="chart-latest">¥{data[data.length - 1]?.price.toLocaleString()}</span>
@@ -108,7 +102,6 @@ export default function HistoryChart() {
         </div>
       )}
 
-      {/* Chart */}
       {loading ? (
         <div className="chart-loading">Loading...</div>
       ) : (

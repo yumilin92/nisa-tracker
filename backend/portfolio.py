@@ -2,22 +2,12 @@ from prices import get_current_price, TICKERS
 
 # NISA annual contribution limits (2024 rules)
 NISA_LIMITS = {
-    "tsumitate": 120_000,   # JPY per year — index funds only
-    "growth":  1_200_000,   # JPY per year — stocks, ETFs, active funds
+    "tsumitate": 120_000,   # JPY per year, index funds only
+    "growth":  1_200_000,   # JPY per year, stocks, ETFs, active funds
 }
 
 def calculate_position(fund_name: str, units: float, avg_price: float) -> dict:
-    """
-    Calculate current value and return for a single portfolio position.
-
-    Args:
-        fund_name:  key from TICKERS dict (e.g. 'emaxis_sp500')
-        units:      number of units purchased
-        avg_price:  average purchase price per unit in JPY
-
-    Returns:
-        dict with cost, current value, gain/loss in JPY and percent
-    """
+    """Cost, current value and gain for one position; avg_price is JPY per unit."""
     ticker = TICKERS.get(fund_name)
     if not ticker:
         return {"error": f"Unknown fund: {fund_name}"}
@@ -40,15 +30,7 @@ def calculate_position(fund_name: str, units: float, avg_price: float) -> dict:
     }
 
 def calculate_portfolio(positions: list[dict]) -> dict:
-    """
-    Calculate total portfolio summary from a list of positions.
-
-    Args:
-        positions: list of dicts with keys: fund_name, units, avg_price
-
-    Returns:
-        dict with per-position breakdown and portfolio totals
-    """
+    """Per-position breakdown plus totals and NISA growth-limit usage (at cost)."""
     results      = []
     total_cost   = 0
     total_value  = 0

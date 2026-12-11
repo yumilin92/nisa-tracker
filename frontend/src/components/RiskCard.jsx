@@ -31,7 +31,6 @@ export default function RiskCard({ positions }) {
         </span>
       </div>
 
-      {/* Overall volatility */}
       <div className="risk-vol">
         <span className="risk-vol-number" style={{ color: risk.portfolio_color }}>
           {risk.portfolio_vol_pct}%
@@ -39,10 +38,8 @@ export default function RiskCard({ positions }) {
         <span className="risk-vol-label">annualized volatility</span>
       </div>
 
-      {/* Interpretation */}
       <p className="risk-interpretation">{risk.interpretation}</p>
 
-      {/* Per-asset breakdown */}
       <div className="risk-assets">
         {risk.assets.map((asset, i) => (
           <div key={i} className="risk-asset-row">

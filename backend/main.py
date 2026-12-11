@@ -15,12 +15,10 @@ app.add_middleware(
 
 @app.get("/prices")
 def prices():
-    """Return current prices for all tracked funds."""
     return get_all_prices()
 
 @app.get("/history/{fund_name}")
 def history(fund_name: str, period: str = "1y"):
-    """Return historical price data for a given fund."""
     ticker = TICKERS.get(fund_name)
     if not ticker:
         return {"error": "Unknown fund"}
@@ -29,8 +27,6 @@ def history(fund_name: str, period: str = "1y"):
 @app.post("/portfolio")
 def portfolio(positions: list[dict]):
     """
-    Calculate portfolio performance.
-
     Example request body:
     [
       {"fund_name": "emaxis_sp500", "units": 10, "avg_price": 25000},
@@ -41,5 +37,4 @@ def portfolio(positions: list[dict]):
 
 @app.post("/risk")
 def risk(positions: list[dict]):
-    """Analyze portfolio risk based on historical volatility."""
     return analyze_portfolio_risk(positions)

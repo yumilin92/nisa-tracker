@@ -1,4 +1,3 @@
-// Displays a single live price tile
 export default function PriceCard({ label, value, unit, decimals = 0 }) {
   const formatted = value?.toLocaleString("ja-JP", {
     minimumFractionDigits: decimals,

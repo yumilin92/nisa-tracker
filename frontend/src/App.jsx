@@ -13,12 +13,10 @@ export default function App() {
   const [portfolio, setPortfolio] = useState(null)
   const [positions, setPositions] = useState([])
 
-  // Fetch current prices on mount
   useEffect(() => {
     axios.get(`${API}/prices`).then(res => setPrices(res.data))
   }, [])
 
-  // Recalculate portfolio whenever positions change
   useEffect(() => {
     if (positions.length === 0) return
     axios.post(`${API}/portfolio`, positions).then(res => setPortfolio(res.data))
@@ -35,7 +33,7 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>🇯🇵 NISA Tracker</h1>
+        <h1>NISA Tracker</h1>
         <p className="subtitle">Track your Japanese NISA portfolio in real time</p>
       </header>
 

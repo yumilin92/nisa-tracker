@@ -6,15 +6,11 @@ def get_daily_returns(ticker: str, period: str = "1y") -> np.ndarray:
     """Fetch historical closing prices and compute daily percentage returns."""
     data = yf.Ticker(ticker).history(period=period)
     closes = data["Close"].values
-    # Daily return = (today - yesterday) / yesterday
     returns = np.diff(closes) / closes[:-1]
     return returns
 
 def annualized_volatility(returns: np.ndarray) -> float:
-    """
-    Convert daily volatility to annualized volatility.
-    252 = number of trading days in a year.
-    """
+    """Annualize daily volatility, assuming 252 trading days a year."""
     return float(np.std(returns) * np.sqrt(252))
 
 def risk_label(vol: float) -> str:
@@ -27,18 +23,13 @@ def risk_label(vol: float) -> str:
         return "High"
 
 def risk_color(label: str) -> str:
-    """Return a color code for each risk tier."""
     return {"Low": "#16a34a", "Medium": "#d97706", "High": "#dc2626"}[label]
 
 def analyze_portfolio_risk(positions: list[dict]) -> dict:
-    """
-    Compute risk metrics for a portfolio of positions.
+    """Per-asset volatility and a cost-weighted portfolio volatility.
 
-    Args:
-        positions: list of dicts with keys: fund_name, units, avg_price
-
-    Returns:
-        dict with per-asset volatility and overall portfolio risk score
+    The portfolio figure is a weighted sum of asset volatilities. It ignores
+    correlation between the funds, so it overstates the risk of a diversified mix.
     """
     results = []
     weighted_vols = []
@@ -81,7 +72,7 @@ def _interpret(label: str, vol: float) -> str:
     if label == "Low":
         return (
             f"Your portfolio has low volatility ({vol_pct}% annualized). "
-            "It tends to move steadily with limited swings — suitable for conservative investors."
+            "It tends to move steadily with limited swings, which suits conservative investors."
         )
     elif label == "Medium":
         return (
@@ -91,5 +82,5 @@ def _interpret(label: str, vol: float) -> str:
     else:
         return (
             f"Your portfolio has high volatility ({vol_pct}% annualized). "
-            "Large price swings are likely — make sure you have a long investment horizon."
+            "Large price swings are likely, so a long investment horizon matters."
         )

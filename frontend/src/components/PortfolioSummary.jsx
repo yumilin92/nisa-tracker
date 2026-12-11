@@ -1,4 +1,3 @@
-// Displays portfolio breakdown and totals
 export default function PortfolioSummary({ portfolio, onRemove }) {
   const { positions, total_cost, total_value, total_gain_jpy, total_gain_pct, nisa_used, nisa_remaining } = portfolio
   const isPositive = total_gain_jpy >= 0
@@ -6,7 +5,6 @@ export default function PortfolioSummary({ portfolio, onRemove }) {
   return (
     <div className="portfolio-summary">
 
-      {/* Per-position table */}
       <table>
         <thead>
           <tr>
@@ -33,14 +31,13 @@ export default function PortfolioSummary({ portfolio, onRemove }) {
                 {pos.gain_jpy >= 0 ? "+" : ""}¥{pos.gain_jpy.toLocaleString()} ({pos.gain_pct}%)
               </td>
               <td>
-                <button className="remove-btn" onClick={() => onRemove(i)}>✕</button>
+                <button className="remove-btn" onClick={() => onRemove(i)} aria-label="Remove position">×</button>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      {/* Portfolio totals */}
       <div className="totals">
         <div className="total-item">
           <span>Total Invested</span>
@@ -56,7 +53,6 @@ export default function PortfolioSummary({ portfolio, onRemove }) {
         </div>
       </div>
 
-      {/* NISA limit tracker */}
       <div className="nisa-limits">
         <h3>NISA Growth Limit</h3>
         <div className="progress-bar">
